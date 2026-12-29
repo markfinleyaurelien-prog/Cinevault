@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>CineVault — Films & Séries</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="#home">CINE<span>VAULT</span></a>
+  <nav><a href="#home">Accueil</a><a href="#films">Films</a><a href="#series">Séries</a><a href="#mylist">Ma liste</a></nav>
+  <div class="nav-actions"><button class="icon-btn" id="searchToggle" aria-label="Recherche">⌕</button><button class="profile" id="profileBtn">CV</button></div>
+</header>
+<div class="searchbar hidden" id="searchBar"><input id="searchInput" type="search" placeholder="Rechercher un film ou une série..."><button id="clearSearch">×</button></div>
+<main>
+<section class="hero" id="home">
+  <div class="hero-shade"></div><div class="hero-content">
+    <p class="eyebrow">CINEVAULT ORIGINAL COLLECTION</p><h1>LE CINÉMA<br><em>SANS LIMITES.</em></h1>
+    <p class="hero-description">Films, séries et épisodes réunis dans un seul univers.</p>
+    <div class="hero-buttons"><button class="primary" id="heroPlay">▶ Découvrir</button><a class="secondary" href="#films">Explorer le catalogue</a></div>
+    <p class="hero-caption">Une sélection de films ouverts et de créations indépendantes.</p>
+  </div><div class="hero-mark">CV</div>
+</section>
+<section class="membership" id="abonnement">
+  <div><span class="eyebrow">CINEVAULT PREMIUM</span><h2>Votre cinéma, à votre rythme.</h2><p>Abonnement mensuel de 30 jours, activé après validation du paiement.</p></div>
+  <div class="membership-action"><strong>2 000 HTG</strong><span>/ 30 jours</span><button class="primary" id="subscribeBtn">Commencer l’abonnement</button></div>
+</section>
+<section class="content-section" id="films"><div class="section-title"><div><span class="eyebrow">À L’AFFICHE</span><h2>Films populaires</h2></div><span class="count" id="filmCount"></span></div><div class="rail" id="filmRail"></div></section>
+<section class="content-section" id="series"><div class="section-title"><div><span class="eyebrow">À SUIVRE</span><h2>Séries & épisodes</h2></div><span class="count">Saisons et épisodes</span></div><div class="rail" id="seriesRail"></div></section>
+<section class="content-section" id="mylist"><div class="section-title"><div><span class="eyebrow">VOTRE SÉLECTION</span><h2>Ma liste</h2></div></div><div class="rail" id="myListRail"><p class="empty">Ajoutez des titres à votre liste avec le bouton +.</p></div></section>
+<section class="content-section categories"><div class="section-title"><div><span class="eyebrow">TROUVEZ VOTRE GENRE</span><h2>Explorer par catégorie</h2></div></div><div class="category-list" id="categoryList"></div></section>
+</main>
+<footer><a class="logo" href="#home">CINE<span>VAULT</span></a><p>© 2026 CineVault · Films et contenus distribués avec autorisation.</p><button id="adminBtn" class="admin-link">Espace administrateur</button></footer>
+
+<div class="modal" id="detailModal" aria-hidden="true"><div class="dialog detail-dialog"><button class="close" data-close>×</button><div id="detailContent"></div></div></div>
+<div class="modal" id="playerModal" aria-hidden="true"><div class="dialog player-dialog"><button class="close" data-close>×</button><h2 id="playerTitle">Lecture</h2><video id="videoPlayer" controls playsinline></video><p id="playerInfo"></p></div></div>
+<div class="modal" id="adminModal" aria-hidden="true"><div class="dialog admin-dialog"><button class="close" data-close>×</button><span class="eyebrow">GESTION DU CATALOGUE</span><h2>Ajouter un contenu</h2><p class="admin-warning">Démo locale uniquement : les ajouts sont enregistrés dans ce navigateur. Pour un vrai espace administrateur, reliez une API et une base de données sécurisées.</p>
+<form id="contentForm">
+<label>Type<select name="type"><option value="film">Film</option><option value="series">Série</option></select></label>
+<label>Titre<input name="title" required></label><label>Année<input name="year" type="number" min="1900" max="2100" value="2026"></label>
+<label>Catégorie<input name="category" placeholder="Action, Animation..." required></label><label>Description<textarea name="description" required></textarea></label>
+<label>URL de la vidéo ou du premier épisode<input name="video" type="url" placeholder="https://..." required></label>
+<label>URL de téléchargement autorisé<input name="download" type="url" placeholder="https://..."></label>
+<label>Pour une série : épisodes (un par ligne, format Titre|URL vidéo|URL téléchargement)<textarea name="episodes" placeholder="Épisode 1|https://...|https://...&#10;Épisode 2|https://...|https://..."></textarea></label>
+<button class="primary" type="submit">Ajouter au catalogue</button></form></div></div>
+<script src="script.js"></script>
+</body></html>
